@@ -33,11 +33,11 @@ rm code.tar.gz
 PKG_FILE=$(find . -maxdepth 2 -name "package.json" | head -n 1)
 
 if [ -n "$PKG_FILE" ]; then
-  # 切换到包含 package.json 的目录
+  # 找到 package.json 所在的目录
   PKG_DIR=$(dirname "$PKG_FILE")
   echo "Found package.json in $PKG_DIR. Installing dependencies..."
-  cd "$PKG_DIR"
-  npm install --omit=dev
+  # 使用 --prefix 安装依赖，不改变当前工作目录
+  npm install --prefix "$PKG_DIR" --omit=dev
 else
   echo "No package.json found. Skipping npm install."
 fi
